@@ -1,0 +1,4 @@
+START
+LOAD "students.csv"
+AVERAGEE Marks
+END

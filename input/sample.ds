@@ -1,0 +1,19 @@
+START
+
+LOAD "students.csv"
+
+SHOW
+
+FILTER Marks > 60
+
+AVERAGE Marks
+
+MAX Marks
+
+COUNT
+
+BARGRAPH Marks
+
+SAVE "result.csv"
+
+END

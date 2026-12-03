@@ -1,0 +1,49 @@
+DataScript Grammar (EBNF)
+=========================
+
+Notation:
+  [] means optional
+  {} means zero or more repetitions
+  |  means alternative
+  quoted text is a literal token
+  NEWLINE is one or more physical line breaks
+
+program          = "START", NEWLINE, command_line, { command_line }, "END",
+                   [ NEWLINE ] ;
+command_line     = NEWLINE
+                 | comment_line
+                 | command, [ comment ], NEWLINE ;
+comment_line     = comment, NEWLINE ;
+comment          = "#" , { any character except newline }
+                 | "//", { any character except newline } ;
+
+command          = load_command
+                 | show_command
+                 | filter_command
+                 | select_command
+                 | sort_command
+                 | aggregate_command
+                 | count_command
+                 | chart_command
+                 | save_command ;
+
+load_command     = "LOAD", STRING ;
+show_command     = "SHOW" ;
+filter_command   = "FILTER", IDENTIFIER, comparison, filter_value ;
+select_command   = "SELECT", IDENTIFIER, { ",", IDENTIFIER } ;
+sort_command     = "SORT", IDENTIFIER, [ "ASC" | "DESC" ] ;
+aggregate_command= ("AVERAGE" | "SUM" | "MEDIAN" | "MAX" | "MIN"), IDENTIFIER ;
+count_command    = "COUNT" ;
+chart_command    = ("BARGRAPH" | "LINEGRAPH" | "PIECHART"), IDENTIFIER ;
+save_command     = "SAVE", STRING ;
+
+comparison       = ">" | "<" | ">=" | "<=" | "==" | "!=" | "=" ;
+filter_value     = NUMBER | STRING ;
+IDENTIFIER       = letter, { letter | digit | "_" } ;
+NUMBER           = digit, { digit }, [ ".", digit, { digit } ] ;
+STRING           = '"', { escaped_character | non_quote_character }, '"' ;
+
+Semantic note:
+  The parser accepts "=" to produce a targeted semantic diagnostic. Use "==" for
+  equality in FILTER. A program must load exactly one CSV as its first command.
+  AVERAGE, SUM, MEDIAN, MAX, MIN, and LINEGRAPH require numeric columns.

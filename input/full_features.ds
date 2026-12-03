@@ -1,0 +1,19 @@
+START
+
+LOAD "students.csv"
+SHOW
+FILTER Marks >= 60
+SELECT Name, Marks
+SORT Marks DESC
+AVERAGE Marks
+SUM Marks
+MEDIAN Marks
+COUNT
+MAX Marks
+MIN Marks
+BARGRAPH Marks
+LINEGRAPH Marks
+PIECHART Name
+SAVE "all_results.csv"
+
+END
